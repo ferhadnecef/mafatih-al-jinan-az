@@ -804,18 +804,20 @@ function mark(q){
 function step(d){
   if(!hits.length)return;
   hits[hi].classList.remove('on');hi=(hi+d+hits.length)%hits.length;
-  hits[hi].classList.add('on');hits[hi].scrollIntoView({block:'center'});
+  hits[hi].classList.add('on');setTimeout(()=>{if(hits[hi])hits[hi].scrollIntoView({block:'center'})},40);
   const info=$('hitsInfo');info.hidden=false;info.textContent=(hi+1)+'/'+hits.length;
 }
 
 function route(){
   $('qe').hidden=true;B.style.overflow='';M.className='';B.classList.remove('athome');$('selbar').hidden=true;
   const[k,v]=location.hash.slice(1).split('/');M.textContent='';cur=-1;hits=[];$('hitsInfo').hidden=true;
-  if(k==='r'&&TOC[v]){read(+v,()=>{const q=$('q').value.trim();if(q.length>1)mark(q)})}
-  else if(k==='g'&&(v==='intro'||G[v]))group(v);
-  else if(k==='fav')favorites();
-  else home();
-  scrollTo(0,0);
+  if(k==='r'&&TOC[v]){read(+v,()=>{const q=$('q').value.trim();if(q.length>1)mark(q);else scrollTo(0,0)})}
+  else{
+    if(k==='g'&&(v==='intro'||G[v]))group(v);
+    else if(k==='fav')favorites();
+    else home();
+    scrollTo(0,0);
+  }
 }
 onhashchange=route;
 
