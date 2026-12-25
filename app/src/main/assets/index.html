@@ -437,16 +437,18 @@ const getQuick=()=>(get('quick',null)||DEF_QUICK).filter(x=>TOC[x[1]]);
 const shortTitle=i=>{const t=TOC[i].t.replace(/[\[\]]/g,'').trim();return t.length>18?t.split(' ').slice(0,3).join(' ')+'…':t};
 
 const EV=[
-[1,1,1,248,'Hicri yeni il gecəsi'],[1,1,0,249,'1 Məhərrəm: Yeni il'],[1,9,0,251,'Tasua'],[1,10,1,252,'Aşura gecəsi'],[1,10,0,253,'Aşura: İmam Hüseynin (ə) şəhadəti'],[1,25,0,254,'İmam Səccadın (ə) vəfatı (bir rəvayətə görə)'],
-[2,1,0,256,'İmam Hüseynin (ə) mübarək başının Şama daxil olması'],[2,7,0,258,'İmam Həsənin (ə) şəhadəti (bir rəvayətə görə)'],[2,20,0,259,'Ərbəin günü'],[2,28,0,260,'Peyğəmbərin (s) vəfatı'],[2,0,0,261,'İmam Rzanın (ə) şəhadəti (bir rəvayətə görə)'],
-[3,8,0,264,'İmam Əskərinin (ə) şəhadəti'],[3,9,0,265,'İmam Zamanın (ə.c) imamətinin ilk günü'],[3,17,1,268,'Mövlud gecəsi'],[3,17,0,269,'Peyğəmbərin (s) mövludu'],
-[4,10,0,270,'İmam Əskərinin (ə) mövludu'],[6,3,0,271,'Həzrət Zəhranın (s.ə) şəhadəti'],[6,20,0,272,'Həzrət Zəhranın (s.ə) mövludu'],
-[7,1,0,123,'1 Rəcəb'],[7,13,0,126,'Əmirəl-Mömininin (ə) mövludu'],[7,15,1,127,'Rəcəb ayının 15-ci gecəsi'],[7,15,0,128,'15 Rəcəb'],[7,25,0,130,'İmam Kazımın (ə) şəhadəti'],[7,27,1,131,'Məbəs gecəsi'],[7,27,0,132,'Məbəs günü'],
+[1,1,1,248,'Hicri yeni il gecəsi'],[1,1,0,249,'1 Məhərrəm: Yeni il'],[1,9,0,251,'Tasua'],[1,10,1,252,'Aşura gecəsi'],[1,10,0,253,'Aşura: İmam Hüseynin (ə) şəhadəti'],[1,12,0,254,'İmam Səccadın (ə) vəfatı (bir rəvayətə görə)'],[1,25,0,254,'İmam Səccadın (ə) vəfatı (bir rəvayətə görə)'],
+[2,1,0,256,'İmam Hüseynin (ə) mübarək başının Şama daxil olması'],[2,3,0,257,'İmam Baqirin (ə) mövludu (müəllifə görə)'],[2,7,0,258,'İmam Həsənin (ə) şəhadəti (bir rəvayətə görə)'],[2,20,0,259,'Ərbəin günü'],[2,28,0,260,'Peyğəmbərin (s) vəfatı'],[2,0,0,261,'İmam Rzanın (ə) şəhadəti (bir rəvayətə görə)'],
+[3,1,0,263,'İmam Əskərinin (ə) vəfatı (bir rəvayətə görə)'],[3,8,0,264,'İmam Əskərinin (ə) şəhadəti'],[3,9,0,265,'İmam Zamanın (ə.c) imamətinin ilk günü'],[3,12,0,266,'Peyğəmbərin (s) mövludu (Küleyniyə görə)'],[3,17,1,268,'Mövlud gecəsi'],[3,17,0,269,'Peyğəmbərin (s) mövludu'],
+[4,10,0,270,'İmam Əskərinin (ə) mövludu'],
+[5,13,0,270,'Əyyami-Fatimiyyə (bir rəvayətə görə)'],[5,14,0,270,'Əyyami-Fatimiyyə (bir rəvayətə görə)'],[5,15,0,270,'Əyyami-Fatimiyyə · İmam Səccadın (ə) mövludu'],
+[6,3,0,271,'Həzrət Zəhranın (s.ə) şəhadəti'],[6,20,0,272,'Həzrət Zəhranın (s.ə) mövludu'],
+[7,1,0,123,'1 Rəcəb'],[7,1,0,124,'İmam Baqirin (ə) mövludu (bir rəvayətə görə)'],[7,2,0,124,'İmam Hadinin (ə) mövludu (bir rəvayətə görə)'],[7,3,0,124,'İmam Hadinin (ə) vəfatı'],[7,10,0,124,'İmam Cavadın (ə) mövludu (bir rəvayətə görə)'],[7,13,0,126,'Əmirəl-Mömininin (ə) mövludu'],[7,15,1,127,'Rəcəb ayının 15-ci gecəsi'],[7,15,0,128,'15 Rəcəb · Nisfi-Rəcəb'],[7,15,0,128,'Həzrət Zeynəbin (s.ə) vəfatı'],[7,15,0,221,'İmam Sadiqin (ə) vəfatı (bir rəvayətə görə)'],[7,25,0,130,'İmam Kazımın (ə) şəhadəti'],[7,27,1,131,'Məbəs gecəsi'],[7,27,0,132,'Məbəs günü'],
 [8,3,0,140,'İmam Hüseynin (ə) mövludu'],[8,15,1,142,'Nimeyi-Şəban gecəsi'],[8,15,0,143,'İmam Mehdinin (ə.c) mövludu'],
-[9,1,0,161,'Ramazan ayının 1-i'],[9,15,0,166,'İmam Həsənin (ə) mövludu'],[9,19,1,169,'Qədr gecəsi (19)'],[9,21,1,170,'Qədr gecəsi (21)'],[9,21,0,182,'Əmirəl-Mömininin (ə) şəhadəti'],[9,23,1,183,'Qədr gecəsi (23)'],
+[9,1,0,161,'Ramazan ayının 1-i'],[9,15,0,166,'İmam Həsənin (ə) mövludu'],[9,17,1,167,'Bədr gecəsi'],[9,19,1,169,'Qədr gecəsi (19)'],[9,21,1,170,'Qədr gecəsi (21)'],[9,21,0,182,'Əmirəl-Mömininin (ə) şəhadəti'],[9,23,1,183,'Qədr gecəsi (23)'],
 [10,1,0,220,'Fitr bayramı'],[10,25,0,221,'İmam Sadiqin (ə) şəhadəti'],
-[11,11,0,224,'İmam Rzanın (ə) mövludu'],[11,23,0,226,'İmam Rzanın (ə) vəfatı'],[11,25,1,227,'Dəhvül-ərz gecəsi'],[11,25,0,228,'Dəhvül-ərz günü'],[11,0,0,229,'İmam Cavadın (ə) şəhadəti'],
-[12,1,0,232,'Zilhiccə ayının 1-i'],[12,7,0,233,'İmam Baqirin (ə) şəhadəti'],[12,9,1,235,'Ərəfə gecəsi'],[12,9,0,236,'Ərəfə günü'],[12,10,1,238,'Qurban bayramı gecəsi'],[12,10,0,239,'Qurban bayramı'],[12,18,1,241,'Qədir-Xum gecəsi'],[12,18,0,242,'Qədir-Xum bayramı'],[12,24,0,243,'Mübahilə günü']
+[11,11,0,224,'İmam Rzanın (ə) mövludu'],[11,15,1,225,'Zilqədənin 15-ci gecəsi'],[11,23,0,226,'İmam Rzanın (ə) vəfatı'],[11,25,1,227,'Dəhvül-ərz gecəsi'],[11,25,0,228,'Dəhvül-ərz günü'],[11,0,0,229,'İmam Cavadın (ə) şəhadəti'],
+[12,1,0,232,'Zilhiccə ayının 1-i'],[12,7,0,233,'İmam Baqirin (ə) şəhadəti'],[12,9,1,235,'Ərəfə gecəsi'],[12,9,0,236,'Ərəfə günü'],[12,10,1,238,'Qurban bayramı gecəsi'],[12,10,0,239,'Qurban bayramı'],[12,15,0,240,'İmam Hadinin (ə) mövludu'],[12,18,1,241,'Qədir-Xum gecəsi'],[12,18,0,242,'Qədir-Xum bayramı'],[12,24,0,243,'Mübahilə günü']
 ];
 
 const hpart=(d,k)=>parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{[k]:'numeric'}).format(d),10)||0;
@@ -474,12 +476,12 @@ function eventsFor(d,nightOnly){
   return list.filter(x=>nightOnly?x[2]:!x[2]);
 }
 function munasibatEvents(){
-  const now=new Date(),adj=(+get('hj','0'))*864e5;
-  const dayBase=new Date(now.getTime()-4.5*3600e3+adj);
-  const nextDay=new Date(dayBase.getTime()+864e5);
+  const {d,night}=hijri();
   const out=[];
-  for(const x of eventsFor(dayBase,false))out.push([x[3],'Bu gün: '+x[4],0]);
-  for(const x of eventsFor(nextDay,true))out.push([x[3],'Gecə: '+x[4],1]);
+  if(night){
+    for(const x of eventsFor(d,true))out.push([x[3],'Gecə: '+x[4],1]);
+  }
+  for(const x of eventsFor(d,false))out.push([x[3],'Bu gün: '+x[4],0]);
   return out;
 }
 
