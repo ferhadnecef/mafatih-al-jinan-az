@@ -485,6 +485,20 @@ function munasibatEvents(){
   return out;
 }
 
+function showMonthCalendar(mo, monName){
+  const o=$('qe');o.hidden=false;B.style.overflow='hidden';o.textContent='';
+  const top=el('div','qtop');top.append(el('b','',monName+' — Münasibətlər'),btn('done','Bağla',closeEditor));
+  const wrap=el('div','qwrap');
+  const list=EV.filter(x=>x[0]==mo&&TOC[x[3]]).slice().sort((a,b)=>(a[1]||99)-(b[1]||99)||(b[2]-a[2]));
+  if(!list.length){wrap.append(el('p','meta-note','Bu ay üçün qeyd tapılmadı'));}
+  for(const x of list){
+    const dLbl=x[1]===0?'Ayın sonu':(x[1]+' '+monName+(x[2]?' (gecə)':''));
+    const b=btn('item',dLbl+' — '+x[4],()=>{closeEditor();showEvent(x[3])});
+    wrap.append(b);
+  }
+  o.append(top,wrap);
+}
+
 function editor(){
   const o=$('qe');let l=getQuick();o.hidden=false;B.style.overflow='hidden';o.textContent='';
   const save=()=>{set('quick',l);rows()};
@@ -504,7 +518,7 @@ function editor(){
   }
   function adds(){
     res.textContent='';const c=q.value.trim().toLowerCase();if(c.length<2)return;let k=0;
-    for(const e of TOC.filter(e=>(e.t.toLowerCase().includes(c)||normQ(e.ar).includes(normQ(c)))&&!l.some(x=>x[1]==e.i)).slice(0,30)){
+    for(const e of TOC.filter(e=>((e._lowT||(e._lowT=e.t.toLowerCase())).includes(c)||(e._normAr||(e._normAr=normQ(e.ar))).includes(normQ(c)))&&!l.some(x=>x[1]==e.i)).slice(0,30)){
       k++;const b=btn('item','＋ '+e.t,()=>{l.push([shortTitle(e.i),e.i]);q.value='';save()});
       b.append(el('small','',G[e.g]));res.append(b);
     }
@@ -605,15 +619,15 @@ function home(){
   const WD_S=['Bazar','B. E.','Ç. A.','Çərşənbə','C. A.','Cümə','Şənbə'];
   const DUA_DAY=[32,33,34,35,36,37,38], ZIY_DAY=[63,65,68,69,70,71,62];
   const MONTH_CH=[247,255,262,270,270,270,117,134,145,219,222,230];
-  const now=new Date(),hn=hijri(),eve=now.getHours()+now.getMinutes()/60>=+get('mg','18'),wd=now.getDay();
+  const now=new Date(),hn=hijri(),eve=now.getHours()+now.getMinutes()/60>=+get('mg','18'),wd=now.getDay(),effWd=(wd+(eve?1:0))%7;
   const t=el('div','card'),day=el('div','day');
-  day.append(el('small','',hn.night?WD_S[(wd+(eve?1:0))%7]:WD_S[wd]));
+  day.append(el('small','',hn.night?WD_S[effWd]:WD_S[wd]));
   t.append(day);
   const qrow=el('div','chips');
-  qrow.append(btn('',WD[wd]+' duası',()=>go('#r/'+DUA_DAY[wd])));
-  qrow.append(btn('',WD[wd]+' ziyarəti',()=>go('#r/'+ZIY_DAY[wd])));
-  if(wd===4)qrow.append(btn('','Kumeyl duası',()=>go('#r/74')));
-  if(wd===5)qrow.append(btn('','Nüdbə duası',()=>go('#r/392')));
+  qrow.append(btn('',WD[effWd]+' duası',()=>go('#r/'+DUA_DAY[effWd])));
+  qrow.append(btn('',WD[effWd]+' ziyarəti',()=>go('#r/'+ZIY_DAY[effWd])));
+  if(wd===4||(effWd===5&&hn.night))qrow.append(btn('','Kumeyl duası',()=>go('#r/74')));
+  if(effWd===5)qrow.append(btn('','Nüdbə duası',()=>go('#r/392')));
   try{
     const{d:hd}=hn,mo=hpart(hd,'month');
     const evs=munasibatEvents().filter(x=>TOC[x[0]]);
@@ -624,7 +638,10 @@ function home(){
     }
     const HMON=['Məhərrəm','Səfər','Rəbiül-əvvəl','Rəbiüs-sani','Cəmadiyül-ula','Cəmadiyül-axirə','Rəcəb','Şəban','Ramazan','Şəvval','Zilqədə','Zilhiccə'];
     const hdStr=hpart(hd,'day')+' '+HMON[mo-1]+' '+hpart(hd,'year');
-    day.append(el('b','',hdStr));
+    const hdBtn=el('b','',hdStr+' ▾');
+    hdBtn.style.cursor='pointer';
+    hdBtn.onclick=()=>showMonthCalendar(mo,HMON[mo-1]);
+    day.append(hdBtn);
     if(MONTH_CH[mo-1]!==undefined)qrow.append(btn('','Bu ayın əməlləri',()=>go('#r/'+MONTH_CH[mo-1])));
   }catch(e){}
   t.append(qrow);
@@ -753,7 +770,7 @@ function ensureSearchIndex(cb){
 function results(q){
   M.className='';B.classList.remove('athome');$('back').hidden=false;$('jump').hidden=false;M.textContent='';cur=-1;hits=[];$('hitsInfo').hidden=true;
   const nq=normQ(q);
-  const titleHits=TOC.filter(e=>e.t.toLowerCase().includes(nq)||normQ(e.ar).includes(nq));
+  const titleHits=TOC.filter(e=>(e._lowT||(e._lowT=e.t.toLowerCase())).includes(nq)||(e._normAr||(e._normAr=normQ(e.ar))).includes(nq));
   if(!searchNorm){
     M.append(el('h2','',titleHits.length?'Başlıqlarda: '+titleHits.length:'Mətndə axtarılır...'));
     titleHits.slice(0,120).forEach(e=>{const b=btn('item',e.t,()=>go('#r/'+e.i));b.append(el('small','',G[e.g]));M.append(b)});
